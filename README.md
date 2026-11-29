@@ -23,12 +23,10 @@ GitHub Actions runs the Node.js test suite and production build on every push an
 
 ## Deployment
 
-The GitHub Actions workflow does not deploy the site. To deploy the current local version to the Cloudflare Worker, install dependencies, sign in to the Cloudflare account if needed, and run:
+The GitHub Actions workflow does not deploy the site. To deploy the current local version to the Cloudflare Worker, install dependencies once with `npm install`, sign in to the Cloudflare account if needed, then run:
 
 ```sh
-npm install
-npm run build
-npx wrangler deploy
+npm run deploy
 ```
 
 After merging, make sure the local checkout contains the updated `main` branch before deploying. The Worker serves the site at its configured custom domain, `humanrhythmrecords.com`.
