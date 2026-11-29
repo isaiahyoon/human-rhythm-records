@@ -58,11 +58,17 @@ test('static decorative stars and arrows render as hidden SVGs', () => {
   assert.doesNotMatch(main, /[✳↗→]/);
 });
 
-test('storefront identity and supplied artwork belong to Human Rhythm Records', () => {
+test('storefront identity and new artwork accents belong to Human Rhythm Records', () => {
   assert.match(singleHtml, /<title>Human Rhythm Records/);
   assert.match(singleHtml, /aria-label="Human Rhythm Records home"/);
   assert.match(singleHtml, /\/images\/hrr\/hrr-logo\.png/);
-  assert.match(singleHtml, /\/images\/hrr\/acid-jazz-sessions\.png/);
+  assert.doesNotMatch(singleHtml, /class="hero-record"/);
+  assert.equal((singleHtml.match(/\/images\/studio-roll\/[^"]+\.jpg/g) || []).length, 8);
+  for (const section of ['hero', 'room', 'story']) {
+    assert.match(singleHtml, new RegExp(`class="art-wash ${section}-wash" aria-hidden="true"`));
+  }
+  assert.doesNotMatch(singleHtml, /class="studio-roll"/);
+  assert.match(singleHtml, /\/images\/hrr\/groove-gospel-orchestra\.png/);
   assert.doesNotMatch(singleHtml, /Jasa|jasas-records/i);
   assert.doesNotMatch(singleHtml, /Psalm 32/i);
 });

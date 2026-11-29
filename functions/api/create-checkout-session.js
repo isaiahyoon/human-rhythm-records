@@ -1,4 +1,4 @@
-import { track } from '../../src/track.js';
+import { track as originalTrack, tracks } from '../../src/track.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -8,8 +8,12 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   },
 });
 
-export async function onRequestPost({ request, env }) {
-  if (!env.STRIPE_SECRET_KEY || !env.STRIPE_PRICE_ID || !env.AUDIO_BUCKET) {
+export async function onRequestPost({ request, env }, catalog = tracks) {
+  const trackId = new URL(request.url).searchParams.get('track') || originalTrack.id;
+  const track = catalog.find((item) => item.id === trackId);
+  if (!track) return json({ error: 'This track is not available.' }, 404);
+  const priceId = track.stripePriceId || (track.stripePriceVariable && env[track.stripePriceVariable]);
+  if (!env.STRIPE_SECRET_KEY || !priceId || !env.AUDIO_BUCKET) {
     return json({ error: 'Stripe checkout is not configured yet.' }, 503);
   }
 
@@ -28,7 +32,7 @@ export async function onRequestPost({ request, env }) {
   let priceResponse;
   try {
     priceResponse = await fetch(
-      `https://api.stripe.com/v1/prices/${encodeURIComponent(env.STRIPE_PRICE_ID)}?expand[]=product`,
+      `https://api.stripe.com/v1/prices/${encodeURIComponent(priceId)}?expand[]=product`,
       { headers: { Authorization: `Bearer ${env.STRIPE_SECRET_KEY}` } },
     );
   } catch (error) {
@@ -51,17 +55,17 @@ export async function onRequestPost({ request, env }) {
     && price.product?.name === track.title;
   if (!priceResponse.ok || !isExpectedPrice) {
     console.error('Stripe price is missing or does not match the track:', priceResponse.status);
-    return json({ error: 'The Stripe price must be an active $1.99 USD one-time price for this track.' }, 503);
+    return json({ error: `The Stripe price must be an active ${track.priceLabel} one-time price for this track.` }, 503);
   }
 
   const origin = new URL(request.url).origin;
   const form = new URLSearchParams({
     mode: 'payment',
     'managed_payments[enabled]': 'false',
-    success_url: `${origin}/?purchase=success&session_id={CHECKOUT_SESSION_ID}#listening-room`,
-    cancel_url: `${origin}/?purchase=cancelled#listening-room`,
+    success_url: `${origin}/?purchase=success&track=${encodeURIComponent(track.id)}&session_id={CHECKOUT_SESSION_ID}#listening-room`,
+    cancel_url: `${origin}/?purchase=cancelled&track=${encodeURIComponent(track.id)}#listening-room`,
     'line_items[0][quantity]': '1',
-    'line_items[0][price]': env.STRIPE_PRICE_ID,
+    'line_items[0][price]': priceId,
     'metadata[product_id]': track.id,
   });
 

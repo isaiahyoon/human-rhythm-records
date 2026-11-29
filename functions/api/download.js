@@ -1,4 +1,4 @@
-import { track } from '../../src/track.js';
+import { tracks } from '../../src/track.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -8,7 +8,7 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   },
 });
 
-export async function onRequestGet({ request, env }) {
+export async function onRequestGet({ request, env }, catalog = tracks) {
   if (!env.STRIPE_SECRET_KEY || !env.AUDIO_BUCKET) {
     return json({ error: 'Download delivery is not configured yet.' }, 503);
   }
@@ -45,7 +45,9 @@ export async function onRequestGet({ request, env }) {
     return json({ error: 'Payment verification is temporarily unavailable.' }, 502);
   }
 
-  const isPaidTrackSession = session.mode === 'payment'
+  const track = catalog.find((item) => item.id === session.metadata?.product_id);
+  const isPaidTrackSession = track
+    && session.mode === 'payment'
     && session.payment_status === 'paid'
     && session.currency === track.currency
     && session.amount_total === track.unitAmount
@@ -62,7 +64,7 @@ export async function onRequestGet({ request, env }) {
 
   const headers = new Headers({
     'Content-Type': 'audio/mpeg',
-    'Content-Disposition': 'attachment; filename="Field-Pulling-Mustard-Jae-Stae.mp3"',
+    'Content-Disposition': `attachment; filename="${track.id}.mp3"`,
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
