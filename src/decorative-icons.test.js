@@ -63,7 +63,7 @@ test('storefront identity and new artwork accents belong to Human Rhythm Records
   assert.match(singleHtml, /aria-label="Human Rhythm Records home"/);
   assert.match(singleHtml, /\/images\/hrr\/hrr-logo\.png/);
   assert.doesNotMatch(singleHtml, /class="hero-record"/);
-  assert.equal((singleHtml.match(/\/images\/studio-roll\/[^"]+\.jpg/g) || []).length, 8);
+  assert.equal((singleHtml.match(/\/images\/painted-musicians\/[^"]+\.webp/g) || []).length, 8);
   for (const section of ['hero', 'room', 'story']) {
     assert.match(singleHtml, new RegExp(`class="art-wash ${section}-wash" aria-hidden="true"`));
   }
