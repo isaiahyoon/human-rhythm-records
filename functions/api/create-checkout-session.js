@@ -55,7 +55,7 @@ export async function onRequestPost({ request, env }, catalog = tracks) {
     && price.product?.name === track.title;
   if (!priceResponse.ok || !isExpectedPrice) {
     console.error('Stripe price is missing or does not match the track:', priceResponse.status);
-    return json({ error: `The Stripe price must be an active ${track.priceLabel} one-time price for this track.` }, 503);
+    return json({ error: `The Stripe price must be an active ${track.priceLabel} ${track.currency.toUpperCase()} one-time price for this track.` }, 503);
   }
 
   const origin = new URL(request.url).origin;
