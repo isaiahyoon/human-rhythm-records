@@ -90,7 +90,7 @@ h1, h2, h3, p { margin: 0; }
 .hero-art > img { width: 111%; max-width: none; margin-left: -5%; transform: translateY(-3px); }
 .art-caption { position: absolute; bottom: 1px; left: 5%; right: 3%; display: flex; justify-content: space-between; border-top: 1px solid #dcd1dd; padding-top: 13px; font-size: 7px; letter-spacing: 1.3px; color: #7b7085; gap: 10px; }
 .marquee { border-top: 1px solid #cec6d7; border-bottom: 1px solid #cec6d7; background: #e6e2f1; overflow: hidden; }
-.marquee > div { display: flex; justify-content: space-around; align-items: center; gap: 27px; min-height: 47px; white-space: nowrap; width: max(100%, 1100px); padding: 0 28px; }
+.marquee > div { display: flex; justify-content: space-around; align-items: center; gap: clamp(12px, 2.2vw, 27px); min-height: 47px; white-space: nowrap; width: 100%; padding: 0 28px; }
 .marquee span { font-size: 9px; font-weight: 550; letter-spacing: 1.5px; }
 .marquee span:nth-child(even) { font-size: 21px; font-weight: 400; }
 .records-section { padding-top: 64px; padding-bottom: 57px; scroll-margin-top: 10px; }
@@ -1367,6 +1367,9 @@ body { background: var(--paper); color: var(--ink); }
 
 @media (max-width: 750px) {
   .room-console, .story-section { grid-template-columns: 1fr; }
+  .room-heading-row { display: grid; grid-template-columns: 1fr; gap: 24px; }
+  .room-intro { align-items: flex-start; }
+  .room-intro p { max-width: 390px; }
   .room-wash, .story-art { max-width: 550px; }
 }
 
@@ -1391,8 +1394,9 @@ body { background: var(--paper); color: var(--ink); }
   .hero-footnote { margin-top: 19px; font-size: 10px; }
   .hero-art { min-height: 0; padding: 0; margin-top: 8px; }
   .art-caption { font-size: 8px; }
-  .marquee > div { width: 970px; min-height: 42px; }
+  .marquee > div { width: 100%; min-height: 42px; justify-content: space-between; gap: 12px; padding: 0 6%; }
   .marquee span { font-size: 8px; }
+  .marquee span:nth-child(n+4) { display: none; }
   .room-heading-row { align-items: flex-start; gap: 18px; }
   .room-heading-row h2 { font-size: 52px; }
   .room-intro { gap: 10px; }
