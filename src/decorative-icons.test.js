@@ -73,6 +73,25 @@ test('storefront identity and new artwork accents belong to Human Rhythm Records
   assert.doesNotMatch(singleHtml, /Psalm 32/i);
 });
 
+test('social cards use the same accessible, correctly sized preview image', () => {
+  const ogImage = singleHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  const twitterImage = singleHtml.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1];
+  assert.ok(ogImage);
+  assert.equal(twitterImage, ogImage);
+  const imageUrl = new URL(ogImage);
+  assert.equal(imageUrl.protocol, 'https:');
+  assert.equal(imageUrl.hostname, 'humanrhythmrecords.com');
+  assert.match(imageUrl.pathname, /^\/images\/[^/]+\.png$/);
+  const image = readFileSync(new URL(`../public${imageUrl.pathname}`, import.meta.url));
+  assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+  const width = Number(singleHtml.match(/<meta property="og:image:width" content="(\d+)"/)?.[1]);
+  const height = Number(singleHtml.match(/<meta property="og:image:height" content="(\d+)"/)?.[1]);
+  assert.equal(image.readUInt32BE(16), width);
+  assert.equal(image.readUInt32BE(20), height);
+  assert.match(singleHtml, /<meta property="og:image:alt" content="[^"]+"/);
+  assert.match(singleHtml, /<meta name="twitter:image:alt" content="[^"]+"/);
+});
+
 test('single track offers a preview and a Stripe-priced MP3 download', () => {
   assert.match(singleHtml, /Field Pulling<br \/>Mustard/);
   assert.match(singleHtml, /Jae Stae/);
