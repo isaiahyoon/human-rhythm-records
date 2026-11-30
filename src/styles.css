@@ -1454,7 +1454,6 @@ body { background: var(--paper); color: var(--ink); }
 .catalog-masthead h1 em { color: #f54491; font-family: var(--serif); font-weight: 400; letter-spacing: -.03em; text-transform: none; }
 .catalog-masthead-copy > p { max-width: 470px; margin-top: 23px; color: #d6deed; font-size: 13px; line-height: 1.85; }
 .catalog-masthead-copy .button { margin-top: 25px; }
-.catalog-masthead-copy .button span { font-size: 18px; }
 .catalog-masthead-art { position: relative; width: min(100%, 330px); justify-self: end; transform: rotate(2deg); }
 .catalog-masthead-art img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 5px solid #fff7e5; box-shadow: 12px 13px 0 #f6cc36; }
 .catalog-masthead-art > span { position: absolute; right: 12px; bottom: 13px; padding: 8px 10px; background: #101a31e8; color: #ffcf39; font-size: 8px; font-weight: 800; letter-spacing: 1.5px; }
@@ -1502,7 +1501,7 @@ body { background: var(--paper); color: var(--ink); }
 .button-gold { border-color: #f6cc36; background: #f6cc36; color: #101a31; }
 .button-gold:hover { border-color: #f54491; background: #f54491; color: white; }
 .album-buy-row .button { min-height: 40px; padding: 10px 12px; font-size: 10px; }
-.album-buy-row .button span { margin-left: 3px; font-size: 15px; }
+.album-buy-row .button svg { width: 15px; height: 15px; margin-left: 3px; }
 .album-track-heading { display: flex; justify-content: space-between; gap: 15px; padding: 11px 17px; border-top: 1px solid #e6e1d8; background: #f6f1e7; color: #697389; font-size: 7px; font-weight: 800; letter-spacing: 1.1px; }
 .album-track-list { margin: 0; padding: 0 17px; list-style: none; }
 .catalog-track-row { display: grid; grid-template-columns: 22px 42px minmax(0, 1fr) auto; align-items: center; gap: 11px; min-height: 64px; border-bottom: 1px solid #ece7de; }
@@ -1578,8 +1577,8 @@ body { background: var(--paper); color: var(--ink); }
   .catalog-masthead { grid-template-columns: minmax(0, 1fr) 100px; gap: 16px; padding-top: 36px; padding-bottom: 37px; }
   .catalog-masthead .eyebrow { gap: 6px; font-size: 7px; letter-spacing: .8px; }
   .catalog-masthead h1 { margin-top: 17px; font-size: clamp(37px, 10vw, 50px); }
-  .catalog-masthead-copy > p { margin-top: 13px; font-size: 10px; line-height: 1.65; }
-  .catalog-masthead-copy .button { min-height: 36px; margin-top: 14px; padding: 9px; font-size: 8px; }
+  .catalog-masthead-copy > p { margin-top: 13px; font-size: 12px; line-height: 1.65; }
+  .catalog-masthead-copy .button { min-height: 44px; margin-top: 14px; padding: 9px; font-size: 10px; }
   .catalog-masthead-art { width: 100px; }
   .catalog-masthead-art img { border-width: 3px; box-shadow: 5px 5px 0 #f6cc36; }
   .catalog-masthead-art > span { right: 3px; bottom: 5px; padding: 4px; font-size: 5px; letter-spacing: .5px; }
@@ -1587,38 +1586,40 @@ body { background: var(--paper); color: var(--ink); }
   .catalog-section-heading { display: block; }
   .catalog-section-heading > p { margin-top: 8px; }
   .catalog-toolbar { display: grid; gap: 10px; margin-top: 19px; padding: 9px; }
-  .catalog-search { width: 100%; min-height: 38px; }
+  .catalog-search { width: 100%; min-height: 44px; }
+  .catalog-search input { font-size: 16px; }
   .catalog-filters { justify-content: space-between; }
-  .catalog-filter { min-height: 31px; padding: 0 6px; font-size: 8px; }
+  .catalog-filter { min-height: 44px; padding: 0 6px; font-size: 10px; }
   .catalog-layout { gap: 18px; }
   .player-card { padding: 12px; }
   .player-stage { aspect-ratio: 1.08; }
+  .player-view-controls button { min-height: 44px; font-size: 11px; }
   .album-product-top { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; padding: 11px; }
-  .music-product-tag { font-size: 6px; letter-spacing: .8px; }
+  .music-product-tag { font-size: 9px; letter-spacing: .8px; }
   .album-product-copy h3 { font-size: 25px; }
-  .product-byline { font-size: 9px; }
-  .product-description { margin-top: 7px; font-size: 8px; line-height: 1.55; }
-  .album-buy-row { gap: 5px; margin-top: 8px; }
+  .product-byline { font-size: 11px; }
+  .product-description { margin-top: 7px; font-size: 11px; line-height: 1.55; }
+  .album-buy-row { flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .album-buy-row strong { font-size: 18px; }
-  .album-buy-row small { font-size: 7px; }
-  .album-buy-row .button { min-height: 33px; padding: 7px; font-size: 8px; }
-  .album-track-heading { padding: 9px 8px; font-size: 6px; }
+  .album-buy-row small { font-size: 9px; }
+  .album-buy-row .button { min-height: 44px; padding: 8px; font-size: 10px; }
+  .album-track-heading { padding: 9px 8px; font-size: 8px; }
   .album-track-list { padding: 0 8px; }
-  .catalog-track-row { grid-template-columns: 15px 32px minmax(0, 1fr) auto; gap: 6px; min-height: 58px; }
-  .catalog-track-row > img { width: 32px; height: 32px; }
-  .track-number { font-size: 8px; }
-  .catalog-track-name strong { font-size: 8px; }
-  .catalog-track-name small { font-size: 7px; }
-  .catalog-track-actions { gap: 3px; }
-  .text-button { padding: 6px 2px; font-size: 7px; }
-  .track-buy-button::before { margin-right: 4px; }
+  .catalog-track-row { grid-template-columns: 20px 40px minmax(0, 1fr); gap: 0 8px; padding: 8px 0; }
+  .catalog-track-row > img { grid-row: span 2; width: 40px; height: 40px; }
+  .track-number { grid-row: span 2; font-size: 10px; }
+  .catalog-track-name strong { font-size: 12px; white-space: normal; }
+  .catalog-track-name small { font-size: 10px; }
+  .catalog-track-actions { grid-column: 3; gap: 12px; }
+  .text-button { min-height: 44px; padding: 8px 4px; font-size: 11px; }
+  .track-buy-button::before { margin-right: 10px; }
   .single-product { grid-template-columns: 88px minmax(0, 1fr); gap: 12px; padding: 11px; }
   .single-product-copy h3 { font-size: 20px; }
   .single-product-actions { gap: 6px; margin-top: 10px; }
-  .single-product-actions .button { min-height: 33px; padding: 7px; font-size: 7px; }
+  .single-product-actions .button { min-height: 44px; padding: 8px; font-size: 10px; }
   .catalog-downloads { padding: 14px; }
-  .download-row { gap: 8px; font-size: 8px; }
-  .download-track-button { min-height: 31px; padding: 6px; font-size: 7px; }
+  .download-row { flex-wrap: wrap; gap: 8px; font-size: 11px; }
+  .download-track-button { min-height: 44px; padding: 8px; font-size: 10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
