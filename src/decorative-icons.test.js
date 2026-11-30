@@ -61,6 +61,7 @@ test('static decorative stars and arrows render as hidden SVGs', () => {
 
 test('landing page links to the separate Human Rhythm music catalog', () => {
   assert.match(homeHtml, /<title>Human Rhythm Records/);
+  assert.match(homeHtml, /<link rel="stylesheet" href="\/src\/styles\.css"/);
   assert.match(homeHtml, /href="\/catalog">Browse the catalog/);
   assert.match(homeHtml, /aria-label="Human Rhythm Records home"/);
   assert.match(homeHtml, /\/images\/hrr\/hrr-logo\.png/);
@@ -69,6 +70,13 @@ test('landing page links to the separate Human Rhythm music catalog', () => {
   assert.match(homeHtml, /\/images\/hrr\/groove-gospel-orchestra\.png/);
   assert.doesNotMatch(homeHtml, /Jasa|jasas-records/i);
   assert.doesNotMatch(homeHtml, /Psalm 32/i);
+});
+
+test('homepage and catalog share the same navigation', () => {
+  const nav = (page) => page.match(/<nav class="single-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+  assert.ok(nav(homeHtml));
+  assert.equal(nav(catalogHtml)?.replace(' aria-current="page"', ''), nav(homeHtml));
+  assert.doesNotMatch(nav(homeHtml), /our.story/i);
 });
 
 test('social cards use the same accessible, correctly sized preview image', () => {
@@ -100,6 +108,8 @@ test('catalog organizes the album and single for preview and purchase', () => {
   assert.match(catalogHtml, /data-track-preview="field-pulling-mustard"/);
   assert.match(catalogHtml, /id="catalog-player"/);
   assert.match(catalogHtml, /id="checkout-status" role="status" aria-live="polite"/);
+  assert.equal((catalogHtml.match(/class="music-product-tag"/g) || []).length, 2);
+  assert.doesNotMatch(catalogHtml, /class="product-tag"/);
   assert.deepEqual(
     [...catalogHtml.matchAll(/data-track-row data-track-id="([^"]+)"/g)].map((match) => match[1]),
     album.trackIds,
