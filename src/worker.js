@@ -5,6 +5,14 @@ import { onRequestGet as getMedia } from '../functions/api/media.js';
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if (path === '/catalog') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
+      }
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = '/catalog/index.html';
+      return env.ASSETS.fetch(new Request(assetUrl, request));
+    }
     if (path === '/api/create-checkout-session') {
       if (request.method !== 'POST') {
         return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });

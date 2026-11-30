@@ -1,15 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { products, coverUrl } from './catalog.js';
-import { tracks } from './track.js';
+import { album, tracks } from './track.js';
 import { money, findProduct, totals, validateCart, filterProducts } from './shop.js';
 
 const html = readFileSync(new URL('../archive/vinyl-storefront.html', import.meta.url), 'utf8');
-const singleHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const homeHtml = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const catalogHtml = readFileSync(new URL('../catalog/index.html', import.meta.url), 'utf8');
 const main = readFileSync(new URL('./main.js', import.meta.url), 'utf8');
-const single = readFileSync(new URL('./single.js', import.meta.url), 'utf8');
 
 function renderApp() {
   const elements = new Map();
@@ -59,24 +59,21 @@ test('static decorative stars and arrows render as hidden SVGs', () => {
   assert.doesNotMatch(main, /[✳↗→]/);
 });
 
-test('storefront identity and new artwork accents belong to Human Rhythm Records', () => {
-  assert.match(singleHtml, /<title>Human Rhythm Records/);
-  assert.match(singleHtml, /aria-label="Human Rhythm Records home"/);
-  assert.match(singleHtml, /\/images\/hrr\/hrr-logo\.png/);
-  assert.doesNotMatch(singleHtml, /class="hero-record"/);
-  assert.equal((singleHtml.match(/\/images\/painted-musicians\/[^"]+\.webp/g) || []).length, 8);
-  for (const section of ['hero', 'room', 'story']) {
-    assert.match(singleHtml, new RegExp(`class="art-wash ${section}-wash" aria-hidden="true"`));
-  }
-  assert.doesNotMatch(singleHtml, /class="studio-roll"/);
-  assert.match(singleHtml, /\/images\/hrr\/groove-gospel-orchestra\.png/);
-  assert.doesNotMatch(singleHtml, /Jasa|jasas-records/i);
-  assert.doesNotMatch(singleHtml, /Psalm 32/i);
+test('landing page links to the separate Human Rhythm music catalog', () => {
+  assert.match(homeHtml, /<title>Human Rhythm Records/);
+  assert.match(homeHtml, /href="\/catalog">Browse the catalog/);
+  assert.match(homeHtml, /aria-label="Human Rhythm Records home"/);
+  assert.match(homeHtml, /\/images\/hrr\/hrr-logo\.png/);
+  assert.equal((homeHtml.match(/\/images\/painted-musicians\/[^"]+\.webp/g) || []).length, 5);
+  assert.doesNotMatch(homeHtml, /id="listening-room"|catalog-player|track-preview/);
+  assert.match(homeHtml, /\/images\/hrr\/groove-gospel-orchestra\.png/);
+  assert.doesNotMatch(homeHtml, /Jasa|jasas-records/i);
+  assert.doesNotMatch(homeHtml, /Psalm 32/i);
 });
 
 test('social cards use the same accessible, correctly sized preview image', () => {
-  const ogImage = singleHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
-  const twitterImage = singleHtml.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1];
+  const ogImage = homeHtml.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  const twitterImage = homeHtml.match(/<meta name="twitter:image" content="([^"]+)"/)?.[1];
   assert.ok(ogImage);
   assert.equal(twitterImage, ogImage);
   const imageUrl = new URL(ogImage);
@@ -85,74 +82,52 @@ test('social cards use the same accessible, correctly sized preview image', () =
   assert.match(imageUrl.pathname, /^\/images\/[^/]+\.png$/);
   const image = readFileSync(new URL(`../public${imageUrl.pathname}`, import.meta.url));
   assert.equal(image.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
-  const width = Number(singleHtml.match(/<meta property="og:image:width" content="(\d+)"/)?.[1]);
-  const height = Number(singleHtml.match(/<meta property="og:image:height" content="(\d+)"/)?.[1]);
+  const width = Number(homeHtml.match(/<meta property="og:image:width" content="(\d+)"/)?.[1]);
+  const height = Number(homeHtml.match(/<meta property="og:image:height" content="(\d+)"/)?.[1]);
   assert.equal(image.readUInt32BE(16), width);
   assert.equal(image.readUInt32BE(20), height);
-  assert.match(singleHtml, /<meta property="og:image:alt" content="[^"]+"/);
-  assert.match(singleHtml, /<meta name="twitter:image:alt" content="[^"]+"/);
+  assert.match(homeHtml, /<meta property="og:image:alt" content="[^"]+"/);
+  assert.match(homeHtml, /<meta name="twitter:image:alt" content="[^"]+"/);
 });
 
-test('single track offers a preview and a Stripe-priced MP3 download', () => {
-  assert.match(singleHtml, /Field Pulling<br \/>Mustard/);
-  assert.match(singleHtml, /Jae Stae/);
-  assert.match(singleHtml, /Play 30-second preview/);
-  assert.match(singleHtml, /Buy MP3 · \$1\.99/);
-  assert.match(singleHtml, /\/audio\/field-pulling-mustard-preview\.mp3/);
-  assert.doesNotMatch(singleHtml, /The Long Way Home|shopping bag|free U\.S\. shipping/i);
+test('catalog organizes the album and single for preview and purchase', () => {
+  assert.match(catalogHtml, /<title>Music Catalog — Human Rhythm Records/);
+  assert.match(catalogHtml, /data-album-buy="the-source"/);
+  assert.match(catalogHtml, /The Source/);
+  assert.match(catalogHtml, /\$7\.99/);
+  assert.match(catalogHtml, /data-product-kind="single"/);
+  assert.match(catalogHtml, /Field Pulling Mustard/);
+  assert.match(catalogHtml, /data-track-preview="field-pulling-mustard"/);
+  assert.match(catalogHtml, /id="catalog-player"/);
+  assert.match(catalogHtml, /id="checkout-status" role="status" aria-live="polite"/);
+  assert.deepEqual(
+    [...catalogHtml.matchAll(/data-track-row data-track-id="([^"]+)"/g)].map((match) => match[1]),
+    album.trackIds,
+  );
 });
 
-test('each mapped single has a listening-room checkout control', () => {
-  const listedTrackIds = [...singleHtml.matchAll(/data-track-buy="([^"]+)"/g)].map((match) => match[1]);
+test('all catalog artwork and previews exist, and album art stays under 2 MB', () => {
+  for (const track of tracks) {
+    const preview = new URL(`../public${track.previewUrl}`, import.meta.url);
+    for (const artworkUrl of [track.coverUrl, track.sleeveUrl, track.platterUrl]) {
+      const artwork = readFileSync(new URL(`../public${artworkUrl}`, import.meta.url));
+      assert.equal(artwork.subarray(0, 3).toString('hex'), 'ffd8ff');
+    }
+    assert.ok(statSync(preview).size > 10_000);
+    assert.ok(track.downloadKey.endsWith('.mp3'));
+    assert.match(catalogHtml, new RegExp(`data-track-preview="${track.id}"`));
+  }
+  const albumArt = new URL(`../public${album.coverUrl}`, import.meta.url);
+  assert.ok(statSync(albumArt).size < 2 * 1024 * 1024);
+});
+
+test('each album track and the single have individual checkout controls', () => {
+  const listedTrackIds = [...catalogHtml.matchAll(/data-track-buy="([^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(listedTrackIds, tracks.map((track) => track.id));
   for (const track of tracks) {
-    assert.ok(track.stripeProductId.startsWith('prod_'));
-    assert.ok(track.downloadKey.endsWith('.mp3'));
-    assert.ok(singleHtml.includes(track.title));
+    assert.ok(track.stripeProductId?.startsWith('prod_') || track.stripeProductVariable);
+    assert.ok(catalogHtml.includes(track.title));
   }
-});
-
-test('platter and sleeve views remain mutually exclusive', () => {
-  const controls = new Map();
-  const element = () => ({
-    dataset: {},
-    classList: { toggle() {} },
-    addEventListener() {},
-    setAttribute() {},
-    toggleAttribute() {},
-  });
-  const buttons = ['platter', 'sleeve'].map((view) => ({
-    dataset: { view },
-    classList: { toggle(_name, active) { this.active = active; } },
-    setAttribute(_name, value) { this.pressed = value; },
-    addEventListener(_name, listener) { this.click = listener; },
-  }));
-  const parts = ['platter', 'platter', 'sleeve'].map((view) => ({
-    dataset: { deckPart: view },
-    toggleAttribute(_name, hidden) { this.hidden = hidden; },
-  }));
-  const document = {
-    querySelector(selector) {
-      if (!controls.has(selector)) controls.set(selector, element());
-      return controls.get(selector);
-    },
-    querySelectorAll(selector) {
-      if (selector === '[data-view]') return buttons;
-      if (selector === '[data-deck-part]') return parts;
-      return [];
-    },
-  };
-  runInContext(single.replace(/^import .*;\n/gm, ''), createContext({
-    document,
-    window: { location: { search: '' } },
-    URLSearchParams,
-  }));
-  buttons[1].click();
-  assert.deepEqual(parts.map((part) => part.hidden), [true, true, false]);
-  assert.deepEqual(buttons.map((button) => button.pressed), ['false', 'true']);
-  buttons[0].click();
-  assert.deepEqual(parts.map((part) => part.hidden), [false, false, true]);
-  assert.deepEqual(buttons.map((button) => button.pressed), ['true', 'false']);
 });
 
 test('generated crate and order confirmation use decorative SVGs', () => {

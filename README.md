@@ -33,9 +33,11 @@ After merging, make sure the local checkout contains the updated `main` branch b
 
 Cloudflare usage limits and charges may apply; see [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/) and [R2 pricing](https://developers.cloudflare.com/r2/pricing/). Stripe processing fees also apply to purchases.
 
-## Listening room and Stripe checkout
+## Music catalog and Stripe checkout
 
-The listening room offers “No Fear,” “When,” and “Who” by Justin John, plus “Field Pulling Mustard” by Jae Stae. A 30-second preview of “Field Pulling Mustard” is public; full MP3s are served from a private Cloudflare R2 bucket only after the Stripe Checkout session is verified as paid. Each checkout is USD $1.99.
+The storefront landing page links to the separate `/catalog` marketplace. It offers “Field Pulling Mustard” by Jae Stae as a $1.99 single and “The Source” by Justin John as five individually purchasable $1.99 tracks or a $7.99 full-album purchase. A paid album checkout unlocks separate verified downloads for all five MP3s.
+
+Every song has a public 30-second preview encoded from the beginning of its original. Full MP3s are served from the private Cloudflare R2 bucket only after Stripe confirms payment.
 
 Checkout uses standard Stripe payments, with Managed Payments disabled for the session even if enabled by default on the account. This integration does not calculate tax.
 
@@ -47,17 +49,18 @@ To enable live checkout and downloads:
    npx wrangler r2 object put human-rhythm-records-audio/no-fear-justin-john.mp3 --file "/path/to/No Fear - Justin John.mp3" --remote
    npx wrangler r2 object put human-rhythm-records-audio/when-justin-john.mp3 --file "/path/to/When - Justin John.mp3" --remote
    npx wrangler r2 object put human-rhythm-records-audio/who-justin-john.mp3 --file "/path/to/Who - Justin John.mp3" --remote
+   npx wrangler r2 object put human-rhythm-records-audio/back-to-the-source-justin-john.mp3 --file "/path/to/Back to the Source - Justin John.mp3" --remote
+   npx wrangler r2 object put human-rhythm-records-audio/dear-paul-justin-john.mp3 --file "/path/to/Dear Paul - Justin John.mp3" --remote
    npx wrangler r2 object put human-rhythm-records-audio/field-pulling-mustard.mp3 --file "/path/to/Field Pulling Mustard - Jae Stae.mp3" --remote
    ```
 
-2. The Stripe Product IDs in `src/track.js` map each checkout to its song. “Field Pulling Mustard” uses the configured active Price ID; the other tracks use their Stripe product’s active default price. Each must be an active $1.99 USD one-time price.
-3. The root `wrangler.toml` binds the bucket as `AUDIO_BUCKET` for the Worker.
-4. Add `STRIPE_SECRET_KEY` as a secret in the Cloudflare Worker settings (or with `npx wrangler secret put STRIPE_SECRET_KEY`). Do not put the key in source control or client-side code.
-5. [Deploy the Worker and assets](#deployment). The local Vite server does not run the Worker, so checkout and download endpoints require the Worker runtime.
+2. The Stripe Product IDs in `src/track.js` map all items. Each track's active default price must be a one-time $1.99 USD price. “The Source” must have an active one-time $7.99 USD default price. “Field Pulling Mustard” retains the configured Price ID.
+3. The root `wrangler.toml` binds the bucket as `AUDIO_BUCKET` for the Worker. Set `STRIPE_SECRET_KEY` as a Worker secret (or with `npx wrangler secret put STRIPE_SECRET_KEY`); do not put it in source control or client-side code.
+4. [Deploy the Worker and assets](#deployment). The local Vite server serves `/catalog`, but checkout and download endpoints require the Worker runtime.
 
-After payment, the buyer returns to a page with the download button. This implementation does not send download links by email; buyers must retain the return-page URL to download again.
+After payment, buyers return to `/catalog` to download their purchased track or each of the five album MP3s. This implementation does not send download links by email; buyers must retain the return-page URL to download again.
 
-The preview file is generated from the supplied MP3 at `public/audio/field-pulling-mustard-preview.mp3`; the full original audio is intentionally not stored in the public build. The supplied HRR artwork remains in `public/images/hrr/`.
+The original MP3s are intentionally kept out of the public build. Preview clips and supplied song artwork are public. The generated “The Source” album cover is optimized to stay under 2 MB.
 
 ## License
 

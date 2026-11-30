@@ -12,8 +12,18 @@ test('Worker routes checkout and download to their handlers', async () => {
 });
 
 test('Worker handles invalid API routes and delegates static assets', async () => {
-  const env = { ASSETS: { fetch: async () => new Response('asset') } };
+  const assetPaths = [];
+  const env = {
+    ASSETS: {
+      async fetch(request) {
+        assetPaths.push(new URL(request.url).pathname);
+        return new Response('asset');
+      },
+    },
+  };
   assert.equal((await worker.fetch(new Request('https://records.example/api/download', { method: 'POST' }), env)).status, 405);
   assert.equal((await worker.fetch(new Request('https://records.example/api/missing'), env)).status, 404);
   assert.equal(await (await worker.fetch(new Request('https://records.example/'), env)).text(), 'asset');
+  assert.equal(await (await worker.fetch(new Request('https://records.example/catalog'), env)).text(), 'asset');
+  assert.deepEqual(assetPaths, ['/', '/catalog/index.html']);
 });

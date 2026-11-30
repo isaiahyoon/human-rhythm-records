@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101a31" />
+    <meta name="description" content="Browse Human Rhythm Records: hear 30-second previews, discover The Source by Justin John, and shop digital music." />
+    <title>Music Catalog — Human Rhythm Records</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Human Rhythm Records" />
+    <meta property="og:title" content="Music Catalog — Human Rhythm Records" />
+    <meta property="og:description" content="Find your next favorite. Browse music and hear 30-second previews." />
+    <meta property="og:image" content="https://humanrhythmrecords.com/images/music/the-source-album-cover.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  </head>
+  <body class="catalog-page">
+    <a class="skip-link" href="#catalog-main">Skip to catalog</a>
+    <div class="announcement"><span>INDEPENDENT SPIRIT. ANALOG SOUL.</span><span class="announcement-right">MUSIC FOR THE WHOLE HUMAN</span></div>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Human Rhythm Records home"><img src="/images/hrr/hrr-logo.png" alt="Human Rhythm Records" width="630" height="430" /></a>
+      <nav class="single-nav" aria-label="Main navigation">
+        <a href="/catalog" aria-current="page">Catalog</a>
+        <a href="/#our-story">Our story</a>
+      </nav>
+    </header>
+    <main id="catalog-main">
+      <section class="catalog-masthead section-wrap" aria-labelledby="catalog-title">
+        <div class="catalog-masthead-copy">
+          <span class="eyebrow"><span class="catalog-live-dot" aria-hidden="true"></span> HUMAN RHYTHM RECORDS / THE CATALOG</span>
+          <h1 id="catalog-title">Music for your<br /><em>own rhythm.</em></h1>
+          <p>Find a song that meets you where you are. Browse the catalog, drop the needle on a preview, and keep the music close.</p>
+          <a class="button button-dark" href="#catalog">Explore the catalog <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="catalog-masthead-art">
+          <img src="/images/music/the-source-album-cover.jpg" alt="The Source by Justin John album cover, a musician walking toward a golden river at sunrise." width="1024" height="1024" />
+          <span>NEW ALBUM / JUSTIN JOHN</span>
+        </div>
+      </section>
+
+      <section class="catalog-section section-wrap" id="catalog" aria-labelledby="browse-title">
+        <div class="catalog-section-heading">
+          <div>
+            <span class="eyebrow">LISTEN, DISCOVER, TAKE IT WITH YOU</span>
+            <h2 id="browse-title">The music <em>shelf.</em></h2>
+          </div>
+          <p>Every preview starts at the beginning and plays for 30 seconds.</p>
+        </div>
+
+        <div class="catalog-toolbar">
+          <label class="catalog-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+            <span class="sr-only">Search music</span>
+            <input id="catalog-search" type="search" placeholder="Search songs, artists, albums" autocomplete="off" />
+          </label>
+          <div class="catalog-filters" role="group" aria-label="Filter catalog">
+            <button type="button" class="catalog-filter is-active" data-filter="all" aria-pressed="true">All music <span>2</span></button>
+            <button type="button" class="catalog-filter" data-filter="album" aria-pressed="false">Albums <span>1</span></button>
+            <button type="button" class="catalog-filter" data-filter="single" aria-pressed="false">Singles <span>1</span></button>
+          </div>
+        </div>
+
+        <p class="checkout-status" id="checkout-status" role="status" aria-live="polite"></p>
+
+        <section class="catalog-downloads" id="downloads" aria-labelledby="download-heading" aria-live="polite" hidden>
+          <div class="catalog-download-copy">
+            <span class="eyebrow">PAYMENT CONFIRMED</span>
+            <h2 id="download-heading">Your music is ready.</h2>
+            <p id="download-message"></p>
+          </div>
+          <ul id="download-list" class="download-list"></ul>
+        </section>
+
+        <div class="catalog-layout">
+          <div class="catalog-products">
+            <article class="music-product-card album-product" data-product-kind="album" data-search="the source justin john album">
+              <div class="album-product-top">
+                <img class="album-product-cover" src="/images/music/the-source-album-cover.jpg" alt="The Source by Justin John album cover." width="1024" height="1024" />
+                <div class="album-product-copy">
+                  <span class="product-tag">FULL ALBUM <i aria-hidden="true"></i> 5 SONGS</span>
+                  <h3>The Source</h3>
+                  <p class="product-byline">Justin John</p>
+                  <p class="product-description">Five songs about finding your way back to what matters. Buy a song on its own, or bring the complete album home.</p>
+                  <div class="album-buy-row">
+                    <span><strong>$7.99</strong><small>all 5 MP3s</small></span>
+                    <button class="button button-gold" data-album-buy="the-source" type="button">Get the album <span aria-hidden="true">→</span></button>
+                  </div>
+                </div>
+              </div>
+              <div class="album-track-heading">
+                <span>ON THE ALBUM</span>
+                <span>PREVIEW / DOWNLOAD</span>
+              </div>
+              <ol class="album-track-list" aria-label="The Source track list">
+                <li class="catalog-track-row" data-track-row data-track-id="no-fear" data-search="no fear justin john the source">
+                  <span class="track-number">01</span>
+                  <img src="/images/music/no-fear-cover.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <span class="catalog-track-name"><strong>No Fear</strong><small>Justin John</small></span>
+                  <span class="catalog-track-actions">
+                    <button class="text-button preview-track-button" data-track-preview="no-fear" type="button" aria-label="Play 30-second preview of No Fear">Preview</button>
+                    <button class="text-button track-buy-button" data-track-buy="no-fear" type="button">$1.99</button>
+                  </span>
+                </li>
+                <li class="catalog-track-row" data-track-row data-track-id="when" data-search="when justin john the source">
+                  <span class="track-number">02</span>
+                  <img src="/images/music/when-cover.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <span class="catalog-track-name"><strong>When</strong><small>Justin John</small></span>
+                  <span class="catalog-track-actions">
+                    <button class="text-button preview-track-button" data-track-preview="when" type="button" aria-label="Play 30-second preview of When">Preview</button>
+                    <button class="text-button track-buy-button" data-track-buy="when" type="button">$1.99</button>
+                  </span>
+                </li>
+                <li class="catalog-track-row" data-track-row data-track-id="who" data-search="who justin john the source">
+                  <span class="track-number">03</span>
+                  <img src="/images/music/who-cover.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <span class="catalog-track-name"><strong>Who</strong><small>Justin John</small></span>
+                  <span class="catalog-track-actions">
+                    <button class="text-button preview-track-button" data-track-preview="who" type="button" aria-label="Play 30-second preview of Who">Preview</button>
+                    <button class="text-button track-buy-button" data-track-buy="who" type="button">$1.99</button>
+                  </span>
+                </li>
+                <li class="catalog-track-row" data-track-row data-track-id="back-to-the-source" data-search="back to the source justin john the source">
+                  <span class="track-number">04</span>
+                  <img src="/images/music/back-to-the-source-cover.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <span class="catalog-track-name"><strong>Back to the Source</strong><small>Justin John</small></span>
+                  <span class="catalog-track-actions">
+                    <button class="text-button preview-track-button" data-track-preview="back-to-the-source" type="button" aria-label="Play 30-second preview of Back to the Source">Preview</button>
+                    <button class="text-button track-buy-button" data-track-buy="back-to-the-source" type="button">$1.99</button>
+                  </span>
+                </li>
+                <li class="catalog-track-row" data-track-row data-track-id="dear-paul" data-search="dear paul justin john the source">
+                  <span class="track-number">05</span>
+                  <img src="/images/music/dear-paul-cover.jpg" alt="" width="56" height="56" loading="lazy" />
+                  <span class="catalog-track-name"><strong>Dear Paul</strong><small>Justin John</small></span>
+                  <span class="catalog-track-actions">
+                    <button class="text-button preview-track-button" data-track-preview="dear-paul" type="button" aria-label="Play 30-second preview of Dear Paul">Preview</button>
+                    <button class="text-button track-buy-button" data-track-buy="dear-paul" type="button">$1.99</button>
+                  </span>
+                </li>
+              </ol>
+            </article>
+
+            <article class="music-product-card single-product" data-product-kind="single" data-search="field pulling mustard jae stae single">
+              <img class="single-product-cover" src="/images/music/field-pulling-mustard-cover.jpg" alt="Field Pulling Mustard by Jae Stae single cover." width="1024" height="1024" loading="lazy" />
+              <div class="single-product-copy">
+                <span class="product-tag">DIGITAL SINGLE</span>
+                <h3>Field Pulling Mustard</h3>
+                <p class="product-byline">Jae Stae</p>
+                <p class="product-description">A deep, soulful groove for the long way home.</p>
+                <div class="single-product-actions">
+                  <button class="button button-dark preview-track-button" data-track-preview="field-pulling-mustard" type="button" aria-label="Play 30-second preview of Field Pulling Mustard">Preview</button>
+                  <button class="button button-gold" data-track-buy="field-pulling-mustard" type="button">Buy MP3 · $1.99</button>
+                </div>
+              </div>
+            </article>
+            <p class="catalog-empty" id="catalog-empty" hidden>No music matches that search. Try another title or artist.</p>
+          </div>
+
+          <aside class="catalog-player" id="catalog-player" aria-label="Record player">
+            <div class="player-card">
+              <div class="player-topline">
+                <span class="player-brand">human rhythm <small>LISTENING DECK / HRR—001</small></span>
+                <span class="player-led" aria-label="Ready"></span>
+              </div>
+              <div class="player-stage">
+                <div class="turntable-platter" id="turntable-platter">
+                  <div class="turntable-label"><img id="player-platter-art" src="/images/field-pulling-mustard/platter.jpg" alt="Field Pulling Mustard record label." width="512" height="512" /><i aria-hidden="true"></i></div>
+                </div>
+                <img class="turntable-sleeve" id="player-sleeve-art" src="/images/field-pulling-mustard/sleeve.jpg" alt="Field Pulling Mustard sleeve artwork." width="1024" height="1024" hidden />
+                <svg class="player-tonearm" viewBox="0 0 600 360" fill="none" aria-hidden="true"><circle cx="491" cy="68" r="31" fill="#222" stroke="#cfb984" stroke-width="3"/><circle cx="491" cy="68" r="19" fill="#b9ac9a"/><path d="m491 68-22 26v102l-63 63" stroke="#131722" stroke-width="15" stroke-linecap="round"/><path d="m491 68-22 26v102l-63 63" stroke="#ded4c5" stroke-width="7" stroke-linecap="round"/><path d="m410 246-17 17" stroke="#e8bd54" stroke-width="14"/><circle cx="491" cy="68" r="5" fill="#51452f"/></svg>
+                <span class="player-speed" aria-hidden="true">33⅓ <small>RPM</small></span>
+              </div>
+              <div class="player-display">
+                <span id="player-state">READY WHEN YOU ARE</span>
+                <strong id="player-title">Field Pulling Mustard</strong>
+                <small id="player-artist">JAE STAE · DIGITAL SINGLE</small>
+              </div>
+              <div class="player-view-controls" role="group" aria-label="Record player view">
+                <button class="is-active" type="button" data-player-view="platter" aria-pressed="true">Platter</button>
+                <button type="button" data-player-view="sleeve" aria-pressed="false">Sleeve</button>
+              </div>
+              <button class="button button-gold player-main-button" id="player-toggle" type="button" disabled>Choose a preview</button>
+              <audio id="catalog-audio" preload="none"></audio>
+            </div>
+            <p class="player-caption" id="player-caption" aria-live="polite">Pick a song to put it on the turntable.</p>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer section-wrap catalog-footer">
+      <a class="brand footer-brand" href="/" aria-label="Human Rhythm Records home"><img src="/images/hrr/hrr-logo.png" alt="" width="630" height="430" /></a>
+      <span>Deep grooves. Good company. All heart.</span>
+      <div><a href="/#our-story">Our story</a><span>© Human Rhythm Records</span></div>
+    </footer>
+    <script type="module" src="/src/catalog-page.js"></script>
+  </body>
+</html>
