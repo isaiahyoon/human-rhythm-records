@@ -1,4 +1,4 @@
-import { tracks } from '../../src/track.js';
+import { albums, tracks } from '../../src/track.js';
 
 const json = (body, status = 200) => new Response(JSON.stringify(body), {
   status,
@@ -8,12 +8,13 @@ const json = (body, status = 200) => new Response(JSON.stringify(body), {
   },
 });
 
-export async function onRequestGet({ request, env }, catalog = tracks) {
+export async function onRequestGet({ request, env }, catalog = tracks, albumCatalog = albums) {
   if (!env.STRIPE_SECRET_KEY || !env.AUDIO_BUCKET) {
     return json({ error: 'Download delivery is not configured yet.' }, 503);
   }
 
-  const sessionId = new URL(request.url).searchParams.get('session_id');
+  const url = new URL(request.url);
+  const sessionId = url.searchParams.get('session_id');
   if (!sessionId || !/^cs_(test|live)_[A-Za-z0-9_]+$/.test(sessionId)) {
     return json({ error: 'A valid Stripe checkout session is required.' }, 400);
   }
@@ -45,18 +46,49 @@ export async function onRequestGet({ request, env }, catalog = tracks) {
     return json({ error: 'Payment verification is temporarily unavailable.' }, 502);
   }
 
-  const track = catalog.find((item) => item.id === session.metadata?.product_id);
-  const isPaidTrackSession = track
-    && session.mode === 'payment'
-    && session.payment_status === 'paid'
-    && session.currency === track.currency
-    && session.amount_total === track.unitAmount
-    && session.metadata?.product_id === track.id;
-  if (!isPaidTrackSession) {
-    return json({ error: 'A completed payment for this track is required.' }, 403);
+  const purchaseType = session.metadata?.purchase_type;
+  if (purchaseType && purchaseType !== 'track' && purchaseType !== 'album') {
+    return json({ error: 'This checkout session is not valid for a music download.' }, 403);
   }
 
-  const audio = await env.AUDIO_BUCKET.get(track.downloadKey);
+  let track;
+  let isPaidPurchase = false;
+  if (purchaseType === 'album') {
+    const purchasedAlbum = albumCatalog.find((item) => item.id === session.metadata?.product_id);
+    const requestedTrackId = url.searchParams.get('track');
+    track = catalog.find((item) => item.id === requestedTrackId);
+    isPaidPurchase = purchasedAlbum
+      && track
+      && purchasedAlbum.trackIds.includes(track.id)
+      && session.mode === 'payment'
+      && session.payment_status === 'paid'
+      && session.currency === purchasedAlbum.currency
+      && session.amount_total === purchasedAlbum.unitAmount;
+  } else {
+    const purchasedTrack = catalog.find((item) => item.id === session.metadata?.product_id);
+    const requestedTrackId = url.searchParams.get('track');
+    track = requestedTrackId
+      ? catalog.find((item) => item.id === requestedTrackId)
+      : purchasedTrack;
+    isPaidPurchase = purchasedTrack
+      && track?.id === purchasedTrack.id
+      && session.mode === 'payment'
+      && session.payment_status === 'paid'
+      && session.currency === purchasedTrack.currency
+      && session.amount_total === purchasedTrack.unitAmount;
+  }
+
+  if (!isPaidPurchase || !track) {
+    return json({ error: 'A completed payment for this music is required.' }, 403);
+  }
+
+  let audio;
+  try {
+    audio = await env.AUDIO_BUCKET.get(track.downloadKey);
+  } catch (error) {
+    console.error(`Could not read the private audio object: ${track.downloadKey}`, error);
+    return json({ error: 'The purchased audio is temporarily unavailable.' }, 503);
+  }
   if (!audio) {
     console.error(`The private audio object is missing: ${track.downloadKey}`);
     return json({ error: 'The purchased audio is temporarily unavailable.' }, 503);
@@ -64,7 +96,7 @@ export async function onRequestGet({ request, env }, catalog = tracks) {
 
   const headers = new Headers({
     'Content-Type': 'audio/mpeg',
-    'Content-Disposition': `attachment; filename="${track.id}.mp3"`,
+    'Content-Disposition': `attachment; filename="${track.downloadFilename}"`,
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',
