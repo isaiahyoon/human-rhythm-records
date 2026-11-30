@@ -54,7 +54,7 @@ To enable live checkout and downloads:
    npx wrangler r2 object put human-rhythm-records-audio/field-pulling-mustard.mp3 --file "/path/to/Field Pulling Mustard - Jae Stae.mp3" --remote
    ```
 
-2. The Stripe Product IDs in `src/track.js` map all items. Each track's active default price must be a one-time $1.99 USD price. “The Source” must have an active one-time $7.99 USD default price. “Field Pulling Mustard” retains the configured Price ID.
+2. The Stripe Product IDs in `src/track.js` map all items. Name each Stripe product `Title - Artist`, for example `No Fear - Justin John` or `The Source - Justin John`. Each track's active default price must be a one-time $1.99 USD price. “The Source” must have an active one-time $7.99 USD default price. “Field Pulling Mustard” uses the configured Price ID instead of the default price.
 3. The root `wrangler.toml` binds the bucket as `AUDIO_BUCKET` for the Worker. Set `STRIPE_SECRET_KEY` as a Worker secret (or with `npx wrangler secret put STRIPE_SECRET_KEY`); do not put it in source control or client-side code.
 4. [Deploy the Worker and assets](#deployment). The local Vite server serves `/catalog`, but checkout and download endpoints require the Worker runtime.
 
