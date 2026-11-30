@@ -19,7 +19,7 @@ test('checkout creates a fixed-price Stripe session for the track', async () => 
         product: {
           id: 'prod_VhFgOlWywWi82J',
           active: true,
-          name: 'Field Pulling Mustard',
+          name: 'Field Pulling Mustard - Jae Stae',
         },
       });
     }
@@ -53,7 +53,7 @@ test('checkout uses the selected Stripe product default price', async () => {
       return Response.json({
         id: 'prod_Vj0dQ9APBF7m7m',
         active: true,
-        name: 'No Fear',
+        name: 'No Fear - Justin John',
         default_price: {
           id: 'price_no_fear',
           active: true,
@@ -95,7 +95,7 @@ test('checkout validates the album price and confirms all five audio objects exi
       return Response.json({
         id: 'prod_Vj5bNzo5b71we8',
         active: true,
-        name: 'The Source',
+        name: 'The Source - Justin John',
         default_price: {
           id: 'price_the_source',
           active: true,
@@ -143,7 +143,7 @@ test('checkout uses the mapped Dear Paul Stripe product', async () => {
       return Response.json({
         id: 'prod_Vj2jbqoxb5Lb3n',
         active: true,
-        name: 'Dear Paul',
+        name: 'Dear Paul - Justin John',
         default_price: {
           id: 'price_dear_paul',
           active: true,
@@ -183,7 +183,7 @@ test('checkout uses the mapped Back to the Source Stripe product', async () => {
       return Response.json({
         id: 'prod_Vj149Gr7AfqPXJ',
         active: true,
-        name: 'Back to the Source',
+        name: 'Back to the Source - Justin John',
         default_price: {
           id: 'price_back_to_the_source',
           active: true,
@@ -248,9 +248,45 @@ test('checkout rejects a Stripe product that does not match the selected track',
       return Response.json({
         id: 'prod_wrong',
         active: true,
-        name: 'No Fear',
+        name: 'No Fear - Justin John',
         default_price: {
           id: 'price_wrong',
+          active: true,
+          currency: 'usd',
+          unit_amount: 199,
+        },
+      });
+    }
+    sessionCreated = true;
+    return Response.json({ url: 'https://checkout.stripe.com/c/pay/no-fear' });
+  };
+
+  try {
+    const response = await onRequestPost({
+      request: new Request('https://records.example/api/create-checkout-session?track=no-fear', { method: 'POST' }),
+      env: {
+        STRIPE_SECRET_KEY: 'sk_test_example',
+        AUDIO_BUCKET: { async head() { return {}; } },
+      },
+    });
+    assert.equal(response.status, 503);
+    assert.equal(sessionCreated, false);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test('checkout rejects a Stripe product name without the artist', async () => {
+  const originalFetch = globalThis.fetch;
+  let sessionCreated = false;
+  globalThis.fetch = async (url) => {
+    if (String(url).includes('/v1/products/')) {
+      return Response.json({
+        id: 'prod_Vj0dQ9APBF7m7m',
+        active: true,
+        name: 'No Fear',
+        default_price: {
+          id: 'price_no_fear',
           active: true,
           currency: 'usd',
           unit_amount: 199,
@@ -285,7 +321,7 @@ test('checkout rejects a Stripe price that does not match the displayed price', 
     product: {
       id: 'prod_VhFgOlWywWi82J',
       active: true,
-      name: 'Field Pulling Mustard',
+      name: 'Field Pulling Mustard - Jae Stae',
     },
   });
 

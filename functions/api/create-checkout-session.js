@@ -81,7 +81,7 @@ export async function onRequestPost({ request, env }, catalog = tracks, albumCat
   const selectedPrice = priceId ? price : price.default_price;
   const isExpectedPrice = product?.active === true
     && product.id === stripeProductId
-    && product.name === item.title
+    && product.name === `${item.title} - ${item.artist}`
     && selectedPrice?.active === true
     && typeof selectedPrice.id === 'string'
     && selectedPrice.id.startsWith('price_')
