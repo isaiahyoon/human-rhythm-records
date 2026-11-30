@@ -100,7 +100,7 @@ test('checkout validates the album price and confirms all five audio objects exi
           id: 'price_the_source',
           active: true,
           currency: 'usd',
-          unit_amount: 799,
+          unit_amount: 699,
         },
       });
     }
