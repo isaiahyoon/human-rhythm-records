@@ -64,7 +64,7 @@ export async function onRequestGet({ request, env }, catalog = tracks) {
 
   const headers = new Headers({
     'Content-Type': 'audio/mpeg',
-    'Content-Disposition': `attachment; filename="${track.id}.mp3"`,
+    'Content-Disposition': `attachment; filename="${track.downloadFilename}"`,
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'no-referrer',

@@ -40,7 +40,7 @@
         <div class="hero-copy">
           <div class="eyebrow"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 2v20M2 12h20M5 5l14 14M19 5 5 19"/></svg> HUMAN RHYTHM RECORDS / EST. IN THE GROOVE</div>
           <h1 id="hero-title">Feel it.<br />Keep it<br /><em>spinning.</em></h1>
-          <p>Deep grooves, live-wire soul, and a little room to breathe. Hear Jae Stae’s “Field Pulling Mustard” in the listening room.</p>
+          <p>Deep grooves, live-wire soul, and a little room to breathe. Find your next favorite in the listening room.</p>
           <div class="hero-links"><a class="button button-dark" href="#listening-room">Enter the listening room <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a class="hero-room-link" href="#our-story">Get to know us</a></div>
           <div class="hero-footnote"><svg class="inline-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg> Music for coming back to yourself.</div>
         </div>
@@ -78,13 +78,31 @@
             <span class="eyebrow">NOW IN ROTATION / DIGITAL SINGLE</span>
             <h3>Field Pulling<br />Mustard<span class="title-dot">.</span></h3>
             <p class="room-artist">Jae Stae</p>
-            <p class="room-description">A little preview for the first listen. Keep the full 320 kbps MP3 for $1.99.</p>
+            <p class="room-description">A little preview for the first listen. Choose any single below for a $1.99 MP3 download.</p>
             <div class="single-actions">
               <button class="button single-preview-button" id="preview-track" type="button" aria-controls="track-preview">Play 30-second preview</button>
-              <button class="button single-download-button single-buy-button" id="buy-track" type="button">Buy MP3 download · $1.99</button>
-              <button class="button single-download-button" id="download-track" type="button" hidden>Download your MP3</button>
             </div>
             <audio id="track-preview" preload="none" src="/audio/field-pulling-mustard-preview.mp3"></audio>
+            <h4 class="room-download-heading">Digital singles</h4>
+            <ul class="room-track-list" aria-label="Available MP3 downloads">
+              <li class="room-track-row">
+                <span class="room-track-info"><strong>No Fear</strong><span>Justin John</span></span>
+                <button class="button single-buy-button" data-track-buy="no-fear" type="button">Buy MP3 · $1.99</button>
+              </li>
+              <li class="room-track-row">
+                <span class="room-track-info"><strong>When</strong><span>Justin John</span></span>
+                <button class="button single-buy-button" data-track-buy="when" type="button">Buy MP3 · $1.99</button>
+              </li>
+              <li class="room-track-row">
+                <span class="room-track-info"><strong>Who</strong><span>Justin John</span></span>
+                <button class="button single-buy-button" data-track-buy="who" type="button">Buy MP3 · $1.99</button>
+              </li>
+              <li class="room-track-row">
+                <span class="room-track-info"><strong>Field Pulling Mustard</strong><span>Jae Stae</span></span>
+                <button class="button single-buy-button" data-track-buy="field-pulling-mustard" type="button">Buy MP3 · $1.99</button>
+              </li>
+            </ul>
+            <button class="button single-download-button" id="download-track" type="button" hidden>Download your MP3</button>
             <p class="single-status" id="single-status" aria-live="polite">Secure checkout powered by Stripe.</p>
             <div class="art-wash room-wash" aria-hidden="true">
               <img src="/images/painted-musicians/saxophonist-blue.webp" alt="" width="788" height="1400" loading="lazy" />

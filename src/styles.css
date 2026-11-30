@@ -1137,10 +1137,19 @@ dialog::backdrop { background: #16120ed9; backdrop-filter: blur(3px); }
 .single-actions .button:disabled { opacity: 1; cursor: not-allowed; transform: none; }
 .single-preview-button:disabled { background: #eee0cf; color: #443c30; border-color: #eee0cf; }
 .single-download-button:disabled { color: #f5e6bf; border: 1px solid #ad9c78; }
-.single-actions [hidden] { display: none; }
+.single-actions [hidden], .room-track-list [hidden] { display: none; }
 .single-buy-button { background: #ffdf00; color: #171310; border-color: #ffdf00; }
 .single-buy-button:hover { background: #f31387; border-color: #f31387; color: #fff8e8; }
 .single-status { margin-top: 14px; color: #e4d7bd; font-size: 11px; line-height: 1.6; }
+.room-download-heading { margin-top: 28px; color: #ffcf39; font-family: var(--display); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; }
+.room-track-list { margin-top: 10px; border-top: 1px solid #65708a; }
+.room-track-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid #65708a; }
+.room-track-info { display: grid; gap: 3px; min-width: 0; }
+.room-track-info strong { color: #fff7e5; font-size: 12px; }
+.room-track-info > span { color: #d6deed; font-size: 10px; }
+.room-track-row .button { min-height: 36px; padding: 7px 10px; font-size: 9px; white-space: nowrap; }
+.room-selection #download-track { margin-top: 18px; }
+.room-selection #download-track[hidden] { display: none; }
 
 @media (max-width: 560px) {
   .single-nav { gap: 16px; }
@@ -1341,6 +1350,7 @@ body { background: var(--paper); color: var(--ink); }
 .single-preview-button:hover { background: #f7e9c9; color: var(--ink); }
 .single-buy-button { background: #ffcf39; border-color: #ffcf39; color: var(--ink); }
 .single-buy-button:hover { background: #f54491; border-color: #f54491; color: white; }
+.room-track-info strong { color: #fff7e5; }
 
 .story-section { position: relative; isolation: isolate; background: var(--paper); gap: clamp(35px, 8vw, 120px); }
 .story-art { width: 100%; max-width: 470px; justify-self: center; transform: none; }

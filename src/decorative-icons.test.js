@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createContext, runInContext } from 'node:vm';
 import { products, coverUrl } from './catalog.js';
+import { tracks } from './track.js';
 import { money, findProduct, totals, validateCart, filterProducts } from './shop.js';
 
 const html = readFileSync(new URL('../archive/vinyl-storefront.html', import.meta.url), 'utf8');
@@ -96,9 +97,19 @@ test('single track offers a preview and a Stripe-priced MP3 download', () => {
   assert.match(singleHtml, /Field Pulling<br \/>Mustard/);
   assert.match(singleHtml, /Jae Stae/);
   assert.match(singleHtml, /Play 30-second preview/);
-  assert.match(singleHtml, /Buy MP3 download · \$1\.99/);
+  assert.match(singleHtml, /Buy MP3 · \$1\.99/);
   assert.match(singleHtml, /\/audio\/field-pulling-mustard-preview\.mp3/);
   assert.doesNotMatch(singleHtml, /The Long Way Home|shopping bag|free U\.S\. shipping/i);
+});
+
+test('each mapped single has a listening-room checkout control', () => {
+  const listedTrackIds = [...singleHtml.matchAll(/data-track-buy="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(listedTrackIds, tracks.map((track) => track.id));
+  for (const track of tracks) {
+    assert.ok(track.stripeProductId.startsWith('prod_'));
+    assert.ok(track.downloadKey.endsWith('.mp3'));
+    assert.ok(singleHtml.includes(track.title));
+  }
 });
 
 test('platter and sleeve views remain mutually exclusive', () => {
@@ -125,7 +136,11 @@ test('platter and sleeve views remain mutually exclusive', () => {
       if (!controls.has(selector)) controls.set(selector, element());
       return controls.get(selector);
     },
-    querySelectorAll(selector) { return selector === '[data-view]' ? buttons : parts; },
+    querySelectorAll(selector) {
+      if (selector === '[data-view]') return buttons;
+      if (selector === '[data-deck-part]') return parts;
+      return [];
+    },
   };
   runInContext(single.replace(/^import .*;\n/gm, ''), createContext({
     document,

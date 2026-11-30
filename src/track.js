@@ -1,5 +1,26 @@
 export const releases = [
   {
+    id: 'no-fear',
+    title: 'No Fear',
+    artist: 'Justin John',
+    type: 'single',
+    artworkKey: null,
+  },
+  {
+    id: 'when',
+    title: 'When',
+    artist: 'Justin John',
+    type: 'single',
+    artworkKey: null,
+  },
+  {
+    id: 'who',
+    title: 'Who',
+    artist: 'Justin John',
+    type: 'single',
+    artworkKey: null,
+  },
+  {
     id: 'field-pulling-mustard',
     title: 'Field Pulling Mustard',
     artist: 'Jae Stae',
@@ -10,6 +31,42 @@ export const releases = [
 
 export const tracks = [
   {
+    id: 'no-fear',
+    releaseId: 'no-fear',
+    title: 'No Fear',
+    artist: 'Justin John',
+    currency: 'usd',
+    unitAmount: 199,
+    priceLabel: '$1.99',
+    stripeProductId: 'prod_Vj0dQ9APBF7m7m',
+    downloadKey: 'no-fear-justin-john.mp3',
+    downloadFilename: 'No Fear - Justin John.mp3',
+  },
+  {
+    id: 'when',
+    releaseId: 'when',
+    title: 'When',
+    artist: 'Justin John',
+    currency: 'usd',
+    unitAmount: 199,
+    priceLabel: '$1.99',
+    stripeProductId: 'prod_Vj0c1NR0VOYIyz',
+    downloadKey: 'when-justin-john.mp3',
+    downloadFilename: 'When - Justin John.mp3',
+  },
+  {
+    id: 'who',
+    releaseId: 'who',
+    title: 'Who',
+    artist: 'Justin John',
+    currency: 'usd',
+    unitAmount: 199,
+    priceLabel: '$1.99',
+    stripeProductId: 'prod_Vj0YfuBXdz0obE',
+    downloadKey: 'who-justin-john.mp3',
+    downloadFilename: 'Who - Justin John.mp3',
+  },
+  {
     id: 'field-pulling-mustard',
     releaseId: 'field-pulling-mustard',
     title: 'Field Pulling Mustard',
@@ -17,10 +74,12 @@ export const tracks = [
     currency: 'usd',
     unitAmount: 199,
     priceLabel: '$1.99',
+    stripeProductId: 'prod_VhFgOlWywWi82J',
     stripePriceVariable: 'STRIPE_PRICE_ID',
     downloadKey: 'field-pulling-mustard.mp3',
+    downloadFilename: 'Field Pulling Mustard - Jae Stae.mp3',
     previewUrl: '/audio/field-pulling-mustard-preview.mp3',
   },
 ];
 
-export const track = tracks[0];
+export const track = tracks.find((item) => item.id === 'field-pulling-mustard');

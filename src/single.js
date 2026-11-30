@@ -1,11 +1,11 @@
 import './styles.css';
-import { track } from './track.js';
+import { tracks } from './track.js';
 
 const viewButtons = document.querySelectorAll('[data-view]');
 const deckParts = document.querySelectorAll('[data-deck-part]');
 const previewButton = document.querySelector('#preview-track');
 const previewAudio = document.querySelector('#track-preview');
-const buyButton = document.querySelector('#buy-track');
+const buyButtons = document.querySelectorAll('[data-track-buy]');
 const downloadButton = document.querySelector('#download-track');
 const status = document.querySelector('#single-status');
 
@@ -40,12 +40,21 @@ previewAudio.addEventListener('error', () => {
   setStatus('The preview is temporarily unavailable.');
 });
 
-buyButton.addEventListener('click', async () => {
-  buyButton.disabled = true;
-  setStatus('Opening secure Stripe checkout…');
+async function startCheckout(button) {
+  const selectedTrack = tracks.find((item) => item.id === button.dataset.trackBuy);
+  if (!selectedTrack) {
+    setStatus('This track is not available for purchase.');
+    return;
+  }
+
+  button.disabled = true;
+  setStatus(`Opening secure checkout for ${selectedTrack.title}…`);
 
   try {
-    const response = await fetch('/api/create-checkout-session', { method: 'POST' });
+    const response = await fetch(
+      `/api/create-checkout-session?track=${encodeURIComponent(selectedTrack.id)}`,
+      { method: 'POST' },
+    );
     if (!response.headers.get('content-type')?.includes('application/json')) {
       throw new Error('Secure checkout is unavailable in this environment.');
     }
@@ -57,8 +66,12 @@ buyButton.addEventListener('click', async () => {
   } catch (error) {
     console.error('Could not start Stripe checkout:', error);
     setStatus(error.message || 'Checkout is temporarily unavailable. Please try again.');
-    buyButton.disabled = false;
+    button.disabled = false;
   }
+}
+
+buyButtons.forEach((button) => {
+  button.addEventListener('click', () => startCheckout(button));
 });
 
 downloadButton.addEventListener('click', async () => {
@@ -82,11 +95,13 @@ downloadButton.addEventListener('click', async () => {
     if (response.headers.get('content-type') !== 'audio/mpeg') {
       throw new Error('The server did not return the purchased MP3.');
     }
+    const filename = response.headers.get('Content-Disposition')?.match(/filename="([^"]+)"/i)?.[1];
+    if (!filename) throw new Error('The server did not provide a valid MP3 filename.');
 
     const file = URL.createObjectURL(await response.blob());
     const link = document.createElement('a');
     link.href = file;
-    link.download = `${track.title} - ${track.artist}.mp3`;
+    link.download = filename;
     document.body.append(link);
     link.click();
     link.remove();
@@ -102,9 +117,14 @@ downloadButton.addEventListener('click', async () => {
 
 const purchase = new URLSearchParams(window.location.search).get('purchase');
 if (purchase === 'success') {
-  buyButton.hidden = true;
-  downloadButton.hidden = false;
-  setStatus('Your payment will be verified with Stripe before the MP3 is delivered. Save this page’s address to download again later.');
+  const trackId = new URLSearchParams(window.location.search).get('track');
+  const purchasedTrack = tracks.find((item) => item.id === trackId);
+  if (purchasedTrack) {
+    downloadButton.hidden = false;
+    setStatus(`Your payment for ${purchasedTrack.title} will be verified with Stripe before the MP3 is delivered.`);
+  } else {
+    setStatus('The purchased track could not be identified. Please reopen the return link from Stripe.');
+  }
 } else if (purchase === 'cancelled') {
   setStatus('Checkout was cancelled; no payment was taken.');
 }

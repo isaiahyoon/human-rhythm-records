@@ -35,19 +35,22 @@ Cloudflare usage limits and charges may apply; see [Workers pricing](https://dev
 
 ## Listening room and Stripe checkout
 
-The listening room features “Field Pulling Mustard” by Jae Stae. A 30-second preview is public; the full 320 kbps MP3 is served from a private Cloudflare R2 bucket only after the Stripe Checkout session is verified as paid. The checkout price is USD $1.99.
+The listening room offers “No Fear,” “When,” and “Who” by Justin John, plus “Field Pulling Mustard” by Jae Stae. A 30-second preview of “Field Pulling Mustard” is public; full MP3s are served from a private Cloudflare R2 bucket only after the Stripe Checkout session is verified as paid. Each checkout is USD $1.99.
 
 Checkout uses standard Stripe payments, with Managed Payments disabled for the session even if enabled by default on the account. This integration does not calculate tax.
 
 To enable live checkout and downloads:
 
-1. Upload the original MP3 to the private R2 bucket `human-rhythm-records-audio` as `field-pulling-mustard.mp3`:
+1. Upload the original MP3s to the private R2 bucket `human-rhythm-records-audio` using the object keys in `src/track.js`:
 
    ```sh
+   npx wrangler r2 object put human-rhythm-records-audio/no-fear-justin-john.mp3 --file "/path/to/No Fear - Justin John.mp3" --remote
+   npx wrangler r2 object put human-rhythm-records-audio/when-justin-john.mp3 --file "/path/to/When - Justin John.mp3" --remote
+   npx wrangler r2 object put human-rhythm-records-audio/who-justin-john.mp3 --file "/path/to/Who - Justin John.mp3" --remote
    npx wrangler r2 object put human-rhythm-records-audio/field-pulling-mustard.mp3 --file "/path/to/Field Pulling Mustard - Jae Stae.mp3" --remote
    ```
 
-2. The Cloudflare Worker configuration contains the live Stripe Price ID for the active $1.99 USD one-time product. The configuration preserves other dashboard variables across deployments.
+2. The Stripe Product IDs in `src/track.js` map each checkout to its song. “Field Pulling Mustard” uses the configured active Price ID; the other tracks use their Stripe product’s active default price. Each must be an active $1.99 USD one-time price.
 3. The root `wrangler.toml` binds the bucket as `AUDIO_BUCKET` for the Worker.
 4. Add `STRIPE_SECRET_KEY` as a secret in the Cloudflare Worker settings (or with `npx wrangler secret put STRIPE_SECRET_KEY`). Do not put the key in source control or client-side code.
 5. [Deploy the Worker and assets](#deployment). The local Vite server does not run the Worker, so checkout and download endpoints require the Worker runtime.
