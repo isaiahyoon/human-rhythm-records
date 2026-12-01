@@ -74,9 +74,12 @@ test('landing page links to the separate Human Rhythm music catalog', () => {
 
 test('homepage and catalog share the same navigation', () => {
   const nav = (page) => page.match(/<nav class="single-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  assert.ok(nav(homeHtml));
-  assert.equal(nav(catalogHtml)?.replace(' aria-current="page"', ''), nav(homeHtml));
-  assert.doesNotMatch(nav(homeHtml), /our.story/i);
+  const homeNav = nav(homeHtml);
+  const catalogNav = nav(catalogHtml);
+  assert.match(homeNav, /<a href="\/" aria-current="page">Home<\/a>\s*<a href="\/catalog">Catalog<\/a>/);
+  assert.match(catalogNav, /<a href="\/">Home<\/a>\s*<a href="\/catalog" aria-current="page">Catalog<\/a>/);
+  assert.equal(catalogNav?.replace(' aria-current="page"', ''), homeNav?.replace(' aria-current="page"', ''));
+  assert.doesNotMatch(homeNav, /our.story/i);
 });
 
 test('social cards use the same accessible, correctly sized preview image', () => {

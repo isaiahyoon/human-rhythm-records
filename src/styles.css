@@ -1203,6 +1203,7 @@ body { background: var(--paper); color: var(--ink); }
   letter-spacing: 1px;
 }
 .single-nav a:hover { color: #e72f7e; text-decoration-thickness: 2px; }
+.single-nav a[aria-current="page"] { color: #e72f7e; text-decoration: underline; text-underline-offset: 6px; }
 
 .hero {
   position: relative;
