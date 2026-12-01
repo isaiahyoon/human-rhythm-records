@@ -41,6 +41,8 @@ Every song has a public 30-second preview encoded from the beginning of its orig
 
 Checkout uses standard Stripe payments, with Managed Payments disabled for the session even if enabled by default on the account. This integration does not calculate tax.
 
+Returning from Stripe with the browser's Back button restores purchase buttons and clears the pending-checkout message, including when the catalog is restored from the browser's back-forward cache.
+
 To enable live checkout and downloads:
 
 1. Upload the original MP3s to the private R2 bucket `human-rhythm-records-audio` using the object keys in `src/track.js`:

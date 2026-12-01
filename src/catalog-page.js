@@ -204,6 +204,16 @@ albumBuyButtons.forEach((button) => {
   });
 });
 
+window.addEventListener('pageshow', (event) => {
+  if (!event.persisted) return;
+  const purchaseButtons = [...trackBuyButtons, ...albumBuyButtons];
+  if (!purchaseButtons.some((button) => button.disabled)) return;
+  purchaseButtons.forEach((button) => {
+    button.disabled = false;
+  });
+  setCheckoutStatus('');
+});
+
 function makeDownloadButton(track) {
   const row = document.createElement('li');
   row.className = 'download-row';
