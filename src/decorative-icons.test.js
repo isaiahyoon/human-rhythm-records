@@ -102,7 +102,7 @@ test('catalog organizes the album and single for preview and purchase', () => {
   assert.match(catalogHtml, /<title>Music Catalog — Human Rhythm Records/);
   assert.match(catalogHtml, /data-album-buy="the-source"/);
   assert.match(catalogHtml, /The Source/);
-  assert.match(catalogHtml, /\$7\.99/);
+  assert.match(catalogHtml, /\$6\.99/);
   assert.match(catalogHtml, /data-product-kind="single"/);
   assert.match(catalogHtml, /Field Pulling Mustard/);
   assert.match(catalogHtml, /data-track-preview="field-pulling-mustard"/);

@@ -35,7 +35,7 @@ Cloudflare usage limits and charges may apply; see [Workers pricing](https://dev
 
 ## Music catalog and Stripe checkout
 
-The storefront landing page links to the separate `/catalog` marketplace. It offers “Field Pulling Mustard” by Jae Stae as a $1.99 single and “The Source” by Justin John as five individually purchasable $1.99 tracks or a $7.99 full-album purchase. A paid album checkout unlocks separate verified downloads for all five MP3s.
+The storefront landing page links to the separate `/catalog` marketplace. It offers “Field Pulling Mustard” by Jae Stae as a $1.99 single and “The Source” by Justin John as five individually purchasable $1.99 tracks or a $6.99 full-album purchase. A paid album checkout unlocks separate verified downloads for all five MP3s.
 
 Every song has a public 30-second preview encoded from the beginning of its original. Full MP3s are served from the private Cloudflare R2 bucket only after Stripe confirms payment.
 
@@ -54,7 +54,7 @@ To enable live checkout and downloads:
    npx wrangler r2 object put human-rhythm-records-audio/field-pulling-mustard.mp3 --file "/path/to/Field Pulling Mustard - Jae Stae.mp3" --remote
    ```
 
-2. The Stripe Product IDs in `src/track.js` map all items. Name each Stripe product `Title - Artist`, for example `No Fear - Justin John` or `The Source - Justin John`. Each track's active default price must be a one-time $1.99 USD price. “The Source” must have an active one-time $7.99 USD default price. “Field Pulling Mustard” uses the configured Price ID instead of the default price.
+2. The Stripe Product IDs in `src/track.js` map all items. Name each Stripe product `Title - Artist`, for example `No Fear - Justin John` or `The Source - Justin John`. Each track's active default price must be a one-time $1.99 USD price. “The Source” must have an active one-time $6.99 USD default price. “Field Pulling Mustard” uses the configured Price ID instead of the default price.
 3. The root `wrangler.toml` binds the bucket as `AUDIO_BUCKET` for the Worker. Set `STRIPE_SECRET_KEY` as a Worker secret (or with `npx wrangler secret put STRIPE_SECRET_KEY`); do not put it in source control or client-side code.
 4. [Deploy the Worker and assets](#deployment). The local Vite server serves `/catalog`, but checkout and download endpoints require the Worker runtime.
 
