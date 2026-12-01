@@ -74,9 +74,12 @@ test('landing page links to the separate Human Rhythm music catalog', () => {
 
 test('homepage and catalog share the same navigation', () => {
   const nav = (page) => page.match(/<nav class="single-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-  assert.ok(nav(homeHtml));
-  assert.equal(nav(catalogHtml)?.replace(' aria-current="page"', ''), nav(homeHtml));
-  assert.doesNotMatch(nav(homeHtml), /our.story/i);
+  const homeNav = nav(homeHtml);
+  const catalogNav = nav(catalogHtml);
+  assert.match(homeNav, /<a href="\/" aria-current="page">Home<\/a>\s*<a href="\/catalog">Catalog<\/a>/);
+  assert.match(catalogNav, /<a href="\/">Home<\/a>\s*<a href="\/catalog" aria-current="page">Catalog<\/a>/);
+  assert.equal(catalogNav?.replace(' aria-current="page"', ''), homeNav?.replace(' aria-current="page"', ''));
+  assert.doesNotMatch(homeNav, /our.story/i);
 });
 
 test('social cards use the same accessible, correctly sized preview image', () => {
@@ -102,7 +105,7 @@ test('catalog organizes the album and single for preview and purchase', () => {
   assert.match(catalogHtml, /<title>Music Catalog — Human Rhythm Records/);
   assert.match(catalogHtml, /data-album-buy="the-source"/);
   assert.match(catalogHtml, /The Source/);
-  assert.match(catalogHtml, /\$7\.99/);
+  assert.match(catalogHtml, /\$6\.99/);
   assert.match(catalogHtml, /data-product-kind="single"/);
   assert.match(catalogHtml, /Field Pulling Mustard/);
   assert.match(catalogHtml, /data-track-preview="field-pulling-mustard"/);
