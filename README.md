@@ -15,7 +15,7 @@ npm run build
 npm run preview
 ```
 
-Vite prints the local URL. This is a vanilla JavaScript app. Google Fonts are optional; system fallbacks work offline.
+Vite prints the local URL. Home is served at `/` and the music catalog at `/catalog` in both development and preview, matching the deployed Worker routes. This is a vanilla JavaScript app. Google Fonts are optional; system fallbacks work offline.
 
 ## Continuous integration
 
